@@ -236,6 +236,7 @@
   anchor = {Tableau P/N, ligne N₄}
 }
 
+
 @entry{n5-stase,
   name = {$N_{5}$ — Stase},
   symbol = {$N_{5}$},
@@ -259,6 +260,117 @@
 % ------------------------------------------------------------
 % 3. CONFIGURATIONS GÉOGRAPHIQUES (G₁–G₆ + H₁–H₆)
 % ------------------------------------------------------------
+
+@entry{allometrie,
+  name = {Allométrie},
+  description = {Relation d'échelle non linéaire entre deux grandeurs ; en hiérarchie urbaine, elle relie la taille des villes au niveau de rente (Davis) ou la population métropolitaine à la population urbaine (Moriconi-Ebrard).},
+  type = {concepts},
+  domain = {Géographie quantitative},
+  status = {Concept établi (Thierry Rebour)},
+  anchor = {§8.7–8.8 ; Annexe S},
+  bibpiste = {rebour2011a ; moriconiebrard2000}
+}
+
+@entry{loi-davis,
+  name = {Loi de Davis},
+  description = {Loi harmonique des hiérarchies urbaines : les agglomérations se répartissent en classes (1, 2, 4, 8…) dont chacune totalise une population à peu près constante (facteur 2). Domaine de l'espace urbain équilibré (attracteur 2G+1H).},
+  type = {concepts},
+  domain = {Géographie quantitative},
+  status = {Concept établi (Thierry Rebour)},
+  anchor = {§8.8 ; Annexe S},
+  bibpiste = {rebour2011a}
+}
+
+@entry{loi-moriconi-ebrard,
+  name = {Loi de Moriconi-Ebrard (métropolisation)},
+  description = {Loi d'allométrie minorante reliant la population métropolitaine à la population urbaine : $P_m = 6{,}55 \cdot P_u^{0,815}$. Le coefficient 6,55 mesure l'intensité supplémentaire du capital métropolitain ; l'exposant < 1 reflète le plafond agricole/urbain. Domaine de l'espace métropolitain (attracteur 3G).},
+  type = {concepts},
+  domain = {Géographie quantitative},
+  status = {Concept établi (F. Moriconi-Ebrard)},
+  anchor = {§8.8 ; Annexe S},
+  bibpiste = {moriconiebrard2000 ; rebour2011a}
+}
+
+@entry{loi-rarete-relative,
+  name = {Loi de la rareté relative},
+  description = {La forme spatiale de base d'un système économique est déterminée par le rapport de rareté terre / main-d'œuvre, modulé par la répartition de la valeur ajoutée (salaire vs profits) : forme concentrique (C), radiale (R), orthogonale (O) ou fragmentée (F).},
+  type = {concepts},
+  domain = {Géographie économique},
+  status = {Formalisation de la TdR (Thierry Rebour)},
+  anchor = {§8.7.2 ; Annexe S},
+  bibpiste = {rebour2011a ; rebour2000}
+}
+
+@entry{trimorphie-spatiale,
+  name = {Trimorphie spatiale},
+  description = {Division de l'espace géographique en trois types de territoires selon le rapport intensité du capital / rente foncière : métropolitain (capital > rente), urbain (neutralisation), rural (rente > capital).},
+  type = {concepts},
+  domain = {Géographie structurale},
+  status = {Concept établi (Thierry Rebour)},
+  anchor = {§8.8.1 ; Chapitre 13 ; Annexe S},
+  bibpiste = {rebour2011a}
+}
+
+@entry{hypertrophie-metropolitaine,
+  name = {Hypertrophie métropolitaine (macrocéphalie)},
+  description = {Excès de population au sommet de la hiérarchie urbaine, mesuré par l'indice 3/6 > 1,6. Cas général dont la primauté urbaine (loi de Jefferson) est un cas particulier.},
+  type = {concepts},
+  domain = {Géographie quantitative},
+  status = {Concept établi (F. Moriconi-Ebrard)},
+  anchor = {Chapitre 3 ; §8.8.1 ; Annexe S},
+  bibpiste = {moriconiebrard2000 ; rebour2011a}
+}
+
+@entry{atrophie-rurale,
+  name = {Atrophie rurale},
+  description = {Déficit de population à la base de la hiérarchie urbaine (distribution log-normale), corollaire négatif de l'hypertrophie métropolitaine. Domaine de l'attracteur 3H.},
+  type = {concepts},
+  domain = {Géographie quantitative},
+  status = {Concept établi (Thierry Rebour)},
+  anchor = {§8.8.1 ; Chapitre 13},
+  bibpiste = {rebour2011a}
+}
+
+@entry{indice-3-6,
+  name = {Indice 3/6},
+  description = {Rapport de la population des trois plus grandes agglomérations à celle des six suivantes. Équilibre davisien entre 1 et 1,6 ; au-delà de 1,6, hypertrophie métropolitaine (macrocéphalie).},
+  type = {concepts},
+  domain = {Géographie quantitative},
+  status = {Concept établi (F. Moriconi-Ebrard)},
+  anchor = {Annexe S ; Figure 3.13.2},
+  bibpiste = {moriconiebrard2000}
+}
+
+@entry{regle-200-m,
+  name = {Règle des 200 mètres},
+  description = {Méthode de définition d'une agglomération par continuité du bâti (édifices distants de moins de 200 m), incluant le quadrillage aggloméré connecté au tissu urbain. S'oppose aux limites administratives.},
+  type = {concepts},
+  domain = {Géographie quantitative},
+  status = {Concept établi (F. Moriconi-Ebrard)},
+  anchor = {Annexe S ; Géopolis},
+  bibpiste = {moriconiebrard1994 ; moriconiebrard2000}
+}
+
+@entry{geopolis,
+  name = {Géopolis (e-Geopolis)},
+  description = {Base de données mondiale des agglomérations construite selon la règle des 200 m. Le rapport « Macro-structures urbaines et potentiel de développement en Chine » (2010) en dérive les 238 agglomérations chinoises.},
+  type = {concepts},
+  domain = {Géographie quantitative},
+  status = {Ressource établie (e-Geopolis)},
+  anchor = {Annexe S ; Tableau 6},
+  bibpiste = {moriconiebrard1994 ; egeopolis2018chine}
+}
+
+@entry{loi-rang-taille,
+  name = {Loi rang-taille (Zipf-Pareto)},
+  description = {Distribution $P(r) \propto r^{-\alpha}$ de la population par rang ; $\alpha = 1$ pour Zipf. Une pente faible (Chine : 0,853) signale une base rurale pléthorique et un milieu creux, non un réseau davisien équilibré.},
+  type = {concepts},
+  domain = {Géographie quantitative},
+  status = {Concept établi},
+  anchor = {Annexe S},
+  bibpiste = {egeopolis2018chine}
+}
+
 
 @entry{g1-rente-forte-active,
   name = {$G_{1}$ — Rente forte active},

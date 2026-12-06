@@ -253,6 +253,117 @@ bibtex
 ## 3. 地理构型（G₁–G₆ + H₁–H₆）
 
 bibtex
+@entry{allometrie,
+  name = {异速增长（Allométrie）},
+  description = {两个量之间的非线性标度关系；在城市等级体系中，它把城市规模与地租水平（戴维斯定律）或大都市人口与城市人口（莫里科尼-埃布拉尔定律）联系起来。},
+  type = {concepts},
+  domain = {定量地理学},
+  status = {既有概念（Thierry Rebour）},
+  anchor = {§8.7–8.8 ; Annexe S},
+  bibpiste = {rebour2011a ; moriconiebrard2000}
+}
+
+@entry{loi-davis,
+  name = {戴维斯定律（Loi de Davis）},
+  description = {城市等级体系的和谐法则：聚落按等级（1、2、4、8……）分布，每一等级的总人口大致恒定（因子2）。均衡城市空间（吸引子 2G+1H）的领域。},
+  type = {concepts},
+  domain = {定量地理学},
+  status = {既有概念（Thierry Rebour）},
+  anchor = {§8.8 ; Annexe S},
+  bibpiste = {rebour2011a}
+}
+
+@entry{loi-moriconi-ebrard,
+  name = {莫里科尼-埃布拉尔定律（大都市化）},
+  description = {把大都市人口与城市人口联系起来的次线性异速定律：$P_m = 6{,}55 \cdot P_u^{0,815}$。系数 6.55 度量的是大都市中额外的资本强度；指数 < 1 反映农业/城市上限。大都市空间（吸引子 3G）的领域。},
+  type = {concepts},
+  domain = {定量地理学},
+  status = {既有概念（F. Moriconi-Ebrard）},
+  anchor = {§8.8 ; Annexe S},
+  bibpiste = {moriconiebrard2000 ; rebour2011a}
+}
+
+@entry{loi-rarete-relative,
+  name = {相对稀缺性法则（Loi de la rareté relative）},
+  description = {一个经济系统的基本空间形态由土地/劳动力的稀缺比决定，并受增加值分配（工资 vs 利润）调节：同心形（C）、放射形（R）、正交形（O）或碎片形（F）。},
+  type = {concepts},
+  domain = {经济地理学},
+  status = {赎回理论（TdR）的形式化（Thierry Rebour）},
+  anchor = {§8.7.2 ; Annexe S},
+  bibpiste = {rebour2011a ; rebour2000}
+}
+
+@entry{trimorphie-spatiale,
+  name = {空间三态分化（Trimorphie spatiale）},
+  description = {按资本强度/地租比把地理空间划分为三类领土：大都市（资本 > 地租）、城市（两者中和）、乡村（地租 > 资本）。},
+  type = {concepts},
+  domain = {结构地理学},
+  status = {既有概念（Thierry Rebour）},
+  anchor = {§8.8.1 ; Chapitre 13 ; Annexe S},
+  bibpiste = {rebour2011a}
+}
+
+@entry{hypertrophie-metropolitaine,
+  name = {大都市过度膨胀（首位性，Macrocéphalie）},
+  description = {城市等级体系顶端的过剩人口，以 3/6 指数 > 1.6 来度量。城市首位度（杰斐逊定律）是其特例。},
+  type = {concepts},
+  domain = {定量地理学},
+  status = {既有概念（F. Moriconi-Ebrard）},
+  anchor = {Chapitre 3 ; §8.8.1 ; Annexe S},
+  bibpiste = {moriconiebrard2000 ; rebour2011a}
+}
+
+@entry{atrophie-rurale,
+  name = {乡村萎缩（Atrophie rurale）},
+  description = {城市等级体系底端的人口亏缺（对数正态分布），是大都市过度膨胀的负面镜像。吸引子 3H 的领域。},
+  type = {concepts},
+  domain = {定量地理学},
+  status = {既有概念（Thierry Rebour）},
+  anchor = {§8.8.1 ; Chapitre 13},
+  bibpiste = {rebour2011a}
+}
+
+@entry{indice-3-6,
+  name = {3/6 指数（Indice 3/6）},
+  description = {三大聚落人口与随后六大聚落人口之比。戴维斯均衡介于 1 与 1.6 之间；超过 1.6，即为大都市过度膨胀（首位性）。},
+  type = {concepts},
+  domain = {定量地理学},
+  status = {既有概念（F. Moriconi-Ebrard）},
+  anchor = {Annexe S ; Figure 3.13.2},
+  bibpiste = {moriconiebrard2000}
+}
+
+@entry{regle-200-m,
+  name = {200 米规则（Règle des 200 mètres）},
+  description = {通过建成区连续性（建筑物间距小于 200 米）来界定聚落的方法，包括与城市肌理相连的聚落网格。与行政边界相对。},
+  type = {concepts},
+  domain = {定量地理学},
+  status = {既有概念（F. Moriconi-Ebrard）},
+  anchor = {Annexe S ; Géopolis},
+  bibpiste = {moriconiebrard1994 ; moriconiebrard2000}
+}
+
+@entry{geopolis,
+  name = {Géopolis 世界聚落数据库（e-Geopolis）},
+  description = {按 200 米规则建立的世界聚落数据库。报告《中国的宏观城市结构与城市发展潜力》（2010）由此得出 238 个中国聚落。},
+  type = {concepts},
+  domain = {定量地理学},
+  status = {既有资源（e-Geopolis）},
+  anchor = {Annexe S ; Tableau 6},
+  bibpiste = {moriconiebrard1994 ; egeopolis2018chine}
+}
+
+@entry{loi-rang-taille,
+  name = {位序-规模法则（齐普夫-帕累托，Loi rang-taille）},
+  description = {人口按位序的分布 $P(r) \propto r^{-\alpha}$；齐普夫定律 $\alpha = 1$。低斜率（中国：0.853）表明乡村基础臃肿、中间层空洞，而非均衡的戴维斯网络。},
+  type = {concepts},
+  domain = {定量地理学},
+  status = {既有概念},
+  anchor = {Annexe S},
+  bibpiste = {egeopolis2018chine}
+}
+
+
 @entry{g1-rente-forte-active,
   name = {$G_{1}$ — 强主动租金},
   symbol = {$G_{1}$},

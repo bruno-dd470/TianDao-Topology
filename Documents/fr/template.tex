@@ -1,36 +1,41 @@
-%pandoc rapport_thinktank_fr.md --template=../../Templates/template.tex \ -o rapport_thinktank_fr.tex --pdf-engine=xelatex -f markdown+tex_math_single_backslash --toc --toc-depth=3
+%pandoc rapport_thinktank_fr.md --lua-filter=nbsp.lua  --template=../../Templates/template.tex \ -o rapport_thinktank_fr.tex --pdf-engine=xelatex -f markdown+tex_math_single_backslash --toc --toc-depth=3
 %latexmk -xelatex -silent rapport_thinktank_fr.tex
 
-%pandoc doc_unique_fr_23-10.md --template=template.tex -o doc_unique_fr_23-10.tex --pdf-engine=xelatex -f markdown+tex_math_single_backslash --bibliography=biblio-unique.bib --biblatex --toc --toc-depth=3
-%latexmk -xelatex -silent doc_unique_fr_23-10.tex
+%pandoc doc_unique_fr_02-12.md --lua-filter=nbsp.lua --template=template.tex -o doc_unique_fr_02-12.tex --pdf-engine=xelatex -f markdown+tex_math_single_backslash --bibliography=biblio-unique.bib --biblatex --toc --toc-depth=3
+%latexmk -xelatex -silent doc_unique_fr_02-12.tex
 
-%pandoc doc_unique_fr_23-10.md \
+%pandoc doc_unique_fr_02-12.md \
+%  --lua-filter=nbsp.lua \
 %  --template=../../Templates/template.tex \
-%  -o doc_unique_fr_23-10.tex \
+%  -o doc_unique_fr_02-12.tex \
 %  --pdf-engine=xelatex \
 %  -f markdown+tex_math_single_backslash \
 %  --bibliography=../../Bibliography/biblio-unique.bib \
 %  --biblatex \
 %  --toc --toc-depth=3
-%latexmk -xelatex -silent doc_unique_fr_23-10.tex
+%latexmk -xelatex -silent doc_unique_fr_02-12.tex
 
-%décalage des titres
-%pandoc doc_unique_fr_23-10.md \
+%décalage des titres + traitement espaces insécables
+%pandoc doc_unique_fr_02-12.md \
+%  --lua-filter=nbsp.lua \
 %  --template=template.tex \
-%  -o doc_unique_fr_23-10.tex \
+%  -o doc_unique_fr_02-12.tex \
 %  --pdf-engine=xelatex \
+%  -lua-filter=nbsp.lua
 %  -f markdown+tex_math_single_backslash \
 %  --shift-heading-level-by=-1 \
 %  --bibliography=biblio-unique.bib \
 %  --biblatex \
 %  --toc --toc-depth=4
-% latexmk -xelatex -silent doc_unique_fr_23-10.tex
+% latexmk -xelatex -silent doc_unique_fr_02-12.tex
 
 
 % pandoc rapport_thinktank_fr_25-10.md \
+%  --lua-filter=nbsp.lua \
 %   --template=template.tex \
 %   -o rapport_thinktank_fr_25-10.tex \
 %   --pdf-engine=xelatex \
+%   -lua-filter=nbsp.lua
 %   -f markdown+tex_math_single_backslash \
 %   --toc --toc-depth=4
 % latexmk -xelatex rapport_thinktank_fr_25-10.tex
@@ -50,7 +55,7 @@
 % ======================================================
 
 % ==========détection des erreurs dans le fichier log==========
-%  grep -n "^!" doc_unique_fr_23-10.log
+%  grep -n "^!" doc_unique_fr_02-12.log
 % ======================================================
 
 
@@ -60,8 +65,12 @@
 %\usepackage[no-math]{fontspec}
 \usepackage{fontspec}
 \usepackage{csquotes}
-\usepackage[utf8]{inputenc} % (Devenu inutile et par défaut depuis LaTeX 2018, mais ne fait pas de mal)
-\usepackage[T1]{fontenc}    % <-- INDISPENSABLE pour que le "œ" soit bien géré par pdfLaTeX
+%\usepackage[utf8]{inputenc} % (Devenu inutile et par défaut depuis LaTeX 2018, mais ne fait pas de mal)
+%\usepackage[T1]{fontenc}    % <-- INDISPENSABLE pour que le "œ" soit bien géré par pdfLaTeX
+% === ENCODAGE ===
+% Avec xelatex + fontspec, l'encodage est Unicode natif (UTF-8).
+% Les packages inputenc/fontenc sont pour pdflatex uniquement.
+% Le caractère "œ" est géré directement par la police Libertinus Serif.
 
 % ==================== GESTION DE LA LANGUE ====================
 \usepackage{etoolbox}
@@ -118,6 +127,10 @@
 \newunicodechar{☶}{\Gen}
 \newunicodechar{☱}{\Dui}
 
+% après la ligne 119 (avec les autres mappings) :
+\newunicodechar{≳}{\ensuremath{\gtrsim}}      % U+2273
+\newunicodechar{≲}{\ensuremath{\lesssim}}     % U+2272
+% \renewcommand{\textasciitilde}{\nobreakspace}
 % ============================================================
 % --- Support des caractères Pinyin (accents carons/háček) ---
 % Libertinus Serif manque parfois ces glyphes en gras/italique
@@ -201,7 +214,10 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Z}{\mathbb{Z}}
 
-
+% ===== AJOUT : Renvois de première occurrence =====
+\newcommand{\defref}[2]{\textsuperscript{\scriptsize\textit{[#1 — #2]}}}
+\newcommand{\defloc}[1]{\textsuperscript{\scriptsize\textit{[#1 — défini ci-dessous]}}}
+% ==================================================
 % ============================================================
 % COULEURS ET SYMBOLES
 % ============================================================
@@ -211,7 +227,6 @@
 % ============================================================
 % COULEURS ET SYMBOLES
 % ============================================================
-\usepackage[dvipsnames,table]{xcolor}
 % Définition des couleurs (fusionnées)
 \definecolor{green60}{RGB}{0,150,0}
 \definecolor{success}{RGB}{0,150,0}
@@ -349,6 +364,9 @@
 \usepackage{alltt}
 \usepackage{framed}
 \definecolor{shadecolor}{rgb}{0.9,0.9,0.9}
+\definecolor{codegreen}{RGB}{0,140,0}
+\definecolor{codegray}{RGB}{120,120,120}
+\definecolor{codepurple}{RGB}{150,0,180}
 
 \lstset{
   basicstyle=\ttfamily\small,
@@ -356,10 +374,25 @@
   frame=single,
   backgroundcolor=\color{codebg},
   numbers=left,
-  numberstyle=\tiny\color{gray},
+  numberstyle=\tiny\color{codegray},
+  numbersep=5pt,
   showstringspaces=false,
-  tabsize=4
+  tabsize=4,
+  columns=fullflexible,       % ← LA correction de la typo désagréable
+  keepspaces=true,
+  extendedchars=true,
+  captionpos=b,
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{magenta},
+  stringstyle=\color{codepurple},
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1 {à}{{\`a}}1 {ç}{{\c{c}}}1
+           {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {ô}{{\^o}}1 {ù}{{\`u}}1 {î}{{\^i}}1
+           {œ}{{\oe}}1 {Œ}{{\OE}}1
 }
+
+% ==================== ALGORITHMES (PSEUDO-CODE) ====================
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 
 % ==================== BOÎTES ET ENCADRÉS ====================
 \usepackage{tikz}
@@ -495,61 +528,6 @@ The Economic Heavenly Way and the Theory of Rent Extraction
   {\clearpage\normalfont\large\bfseries}} % \clearpage force le saut de page
 \makeatother
 
-% ==================== GLOSSAIRES ET INDEX (bib2gls) ====================
-% --- Configuration de glossaries-extra pour bib2gls ---
-\usepackage[record,style=indexgroup,undefaction=warn]{glossaries-extra}
-
-% --- Déclaration des champs personnalisés (pour exploitation dans le style) ---
-% Cela évite les warnings de bib2gls et permet d'appeler ces données plus tard
-\glsaddstoragekey{domain}{}{\glsentrydomain}
-\glsaddstoragekey{status}{}{\glsentrystatus}
-\glsaddstoragekey{anchor}{}{\glsentryanchor}
-\glsaddstoragekey{bibpiste}{}{\glsentrybibpiste}
-
-% --- Déclaration des types de glossaires ---
-\newglossary*{notations}{Index des notations}
-\newglossary*{concepts}{Index des concepts}
-\newglossary*{motscles}{Index des mots-clés}
-
-% --- Chargement des ressources ---
-
-% 1. Notations (fichier séparé)
-\GlsXtrLoadResources[
-  src = {bib/notations},
-  type = notations,
-  sort = fr,
-  selection = {recorded and deps},   % ← CORRIGÉ (avant : all)
-  entry-type-aliases = {misc=entry}
-]
-
-% 2. Glossaire principal V2
-\GlsXtrLoadResources[
-  src = {bib/glossaire_v2},
-  type = concepts,
-  sort = fr,
-  selection = {recorded and deps},   % ← CORRIGÉ (avant : all)
-  entry-type-aliases = {misc=entry}
-]
-
-% 3. Mots-clés manuels
-\GlsXtrLoadResources[
-  src = {bib/mots_cles},
-  type = motscles,
-  sort = fr,
-  selection = {recorded and deps},   % ← CORRIGÉ (avant : all)
-  entry-type-aliases = {misc=entry}
-]
-
-% ==================== BIBLATEX SUPPORT ====================
-$if(biblatex)$ 
-%\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
-\usepackage[$if(biblatexoptions)$$biblatexoptions$$else$backend=biber,style=authoryear,sorting=nyt$endif$]{biblatex}
- $if(bibliography)$  
- $for(bibliography)$ 
-\addbibresource{../bib/biblio-unique.bib}
- $endfor$  
- $endif$ 
- $endif$ 
 
 % ==================== HYPERLIENS ====================
 \usepackage{hyperref}
@@ -580,6 +558,64 @@ $if(biblatex)$
   \def\varepsilon{}%
   \def\textit#1{#1}%
 }
+
+
+% ==================== GLOSSAIRES ET INDEX (bib2gls) ====================
+% --- Configuration de glossaries-extra pour bib2gls ---
+
+\usepackage[record,undefaction=warn]{glossaries-extra}
+
+% --- Déclaration des champs personnalisés (pour exploitation dans le style) ---
+% Cela évite les warnings de bib2gls et permet d'appeler ces données plus tard
+\glsaddstoragekey{domain}{}{\glsentrydomain}
+\glsaddstoragekey{status}{}{\glsentrystatus}
+\glsaddstoragekey{anchor}{}{\glsentryanchor}
+\glsaddstoragekey{bibpiste}{}{\glsentrybibpiste}
+
+% --- Déclaration des types de glossaires ---
+\newglossary*{notations}{Index des notations}
+\newglossary*{concepts}{Index des concepts}
+\newglossary*{motscles}{Index des mots-clés}
+
+% --- Chargement des ressources ---
+
+% 1. Notations (fichier séparé)
+\GlsXtrLoadResources[
+  src = {bib/notations},
+  type = notations,
+  sort = fr,
+  selection = {recorded and deps},   % ← CORRIGÉ (avant : all)
+  entry-type-aliases = {misc=entry}
+]
+
+% 2. Glossaire principal _fr
+\GlsXtrLoadResources[
+  src = {bib/glossaire_fr},
+  type = concepts,
+  sort = fr,
+  selection = {recorded and deps},   % ← CORRIGÉ (avant : all)
+  entry-type-aliases = {misc=entry}
+]
+
+% 3. Mots-clés manuels
+\GlsXtrLoadResources[
+  src = {bib/mots_cles},
+  type = motscles,
+  sort = fr,
+  selection = {recorded and deps},   % ← CORRIGÉ (avant : all)
+  entry-type-aliases = {misc=entry}
+]
+
+% ==================== BIBLATEX SUPPORT ====================
+$if(biblatex)$ 
+%\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\usepackage[$if(biblatexoptions)$$biblatexoptions$$else$backend=biber,style=authoryear,sorting=nyt$endif$]{biblatex}
+ $if(bibliography)$  
+ $for(bibliography)$ 
+\addbibresource{../bib/biblio-unique.bib}
+ $endfor$  
+ $endif$ 
+ $endif$ 
 
 % ==================== FORÇAGE TYPO TOC (après hyperref) ====================
 % --- Sections : gras, sans indentation ---
@@ -674,6 +710,10 @@ $if(biblatex)$
 
 
 % ==================== CORPS DU DOCUMENT ====================
+% ==================== LISTES (enumitem) ====================
+\usepackage{enumitem}          % ← AVANT \begin{document}, non commenté
+% Confort : évite que description hérite d'espacements étranges
+\setlist[description]{font=\normalfont\bfseries}
 \begin{document}
 \maketitle
 
@@ -724,10 +764,10 @@ $if(biblatex)$
 
 % ================== INDEX ====================
 \clearpage
-\printunsrtglossary[type=concepts, title={Index des concepts}]
+\printunsrtglossary[type=concepts, style=indexgroup, title={Index des concepts}]
 \clearpage
-\printunsrtglossary[type=motscles, title={Index des mots-clés}]   % ← NOUVEAU
+\printunsrtglossary[type=motscles, style=indexgroup, title={Index des mots-clés}]
 \clearpage
-\printunsrtglossary[type=notations, title={Index des notations}]
+\printunsrtglossary[type=notations, style=indexgroup, title={Index des notations}]
 
 \end{document}

@@ -72,41 +72,69 @@ This repository contains **two complementary documents** designed for different 
 - 🔬 Readers seeking rigorous mathematical formalization and proofs
 
 **Key Features / 主要特点:**
-- ✅ >460 pages for the 21-11 & 23-10 English & French release comprehensive scientific monograph
+- ✅ 480 pages for the 04-12 French release (and forthcoming English release)
 - ✅ Complete mathematical formalization in Clifford Algebra Cl(6,6)
 - ✅ 20 geographic & 20 economic pentads, 7 spectral thresholds, spectral observables
 - ✅ Rigorous proofs: nilpotence, spectral decomposition, tensorial decomposition
 - ✅ 20 detailed annexes (mathematical formalism, historical calibrations, algorithms)
-- ✅ Isomorphisms with particle physics, genetic code, Chinese phonology, Tang dinasty kinship
+- ✅ Isomorphisms with particle physics, genetic code, Chinese phonology, Tang dynasty kinship
 - ✅ Philosophical implications: Xiong Shili vs. Nāgārjuna, Vandermeersch's divinatory reason
-- ✅ Aporia of neo-classical & marxist economic theories 
+- ✅ Aporia of neo-classical & marxist economic theories
 
-**Download / 下载:**
+**Download / 下载 (Latest Release — 04-12) :**
 | Language | File | Status |
 |----------|------|--------|
-| 🇫🇷 Français| [doc_unique_fr_23-10.md](Documents/fr/doc_unique_fr_23-10.md) | ✅ Available |
-| 🇫🇷 Français (480 pages) | [doc_unique_fr_23-10.pdf](Documents/fr/doc_unique_fr_23-10.pdf) | ✅ Available |
-| 🇬🇧 English | [doc_unique_en_21-11.md](Documents/en/doc_unique_en_21-11.md) | ✅ Available |
-| 🇬🇧 English (465 pages) | [doc_unique_en_21-11.pdf](Documents/en/doc_unique_en_21-11.pdf) | ✅ Available |
+| 🇫🇷 Français | [doc_unique_fr_04-12.md](Documents/fr/doc_unique_fr_04-12.md) | ✅ Latest |
+| 🇫🇷 Français (PDF) | [doc_unique_fr_04-12.pdf](Documents/fr/doc_unique_fr_04-12.pdf) | ✅ Latest |
+| 🇬🇧 English | [doc_unique_en_21-11.md](Documents/en/doc_unique_en_21-11.md) | ⏳ Forthcoming |
+| 🇬🇧 English (PDF) | [doc_unique_en_21-11.pdf](Documents/en/doc_unique_en_21-11.pdf) | ⏳ Forthcoming |
 | 🇨🇳 中文 (Version antérieure) | [doc_unique_zh_15-09.md](Documents/zh/doc_unique_zh_15-09.md) | ⚠️ Legacy |
 | 🇨🇳 中文 (~300 pages) | *Traduction en cours / Translation in progress* | 🚧 Coming soon |
+
 ---
 
-## ## 🆕 What's New in Latest English Release (21-11) | 最新英文版本的新内容 (21-11)
+## 🆕 What's New in the 04-12 Release | 04-12 版本的新内容
 
-The latest English release (21-11) introduces the advanced theoretical and operational framework previously established in the French version (23-10), superseding the older Chinese version (15-09). Key upgrades include:
-最新英文版本 (21-11) 引入了此前已在法文版 (23-10) 中确立的高级理论与操作框架，取代了早期的英文草案 (15-09)。主要升级包括：
+The French 04-12 release (`doc_unique_fr_04-12`) supersedes the 23-10 version. Based on a line-by-line comparison, the changes fall into **three categories**:
 
-- **Refined Algebraic Structure**: Explicit formulation of the tensor product $\mathrm{Cl}(6,0)_{\text{eco}} \otimes \mathrm{Cl}(0,6)_{\text{geo}}$, distinguishing 20 economic and 20 geographic attractors.
-  **代数结构精细化**：明确表述张量积 $\mathrm{Cl}(6,0)_{\text{eco}} \otimes \mathrm{Cl}(0,6)_{\text{geo}}$，区分出20个经济吸引子和20个地理吸引子。
-- **Four-Part Theoretical Convergence**: Formal integration of Nebe's exceptional lattice $\Lambda_{72}$ and Aksman's topological hydrodynamics (DSM-861) alongside Rebour and Rowlands.
-  **四重理论融合**：在雷布尔和罗兰兹的框架基础上，正式整合了尼贝的例外晶格 $\Lambda_{72}$ 和阿克斯曼的拓扑流体动力学（DSM-861）。
-- **Level 5+ Operational Indicators**: Introduction of advanced diagnostic metrics: Borromean topology, topological rupture threshold ($\mathcal{R}$), Heegner arithmetic gate, and dual-basis.
-  **5级+操作指标**：引入高级诊断指标：博罗梅安拓扑、拓扑破裂阈值 ($\mathcal{R}$)、黑格纳算术门和双基。
-- **Multi-Resolution Governance**: Extensible granularity via projection onto bivectors and trivectors of $\mathrm{Cl}(6,6)$, enabling policy steering from national to county scale.
-  **多分辨率治理**：通过投影到 $\mathrm{Cl}(6,6)$ 的双矢量和三矢量上实现可扩展的粒度，支持从国家到县级的政策调控。
+法文 04-12 版本（`doc_unique_fr_04-12`）取代了 23-10 版本。基于逐行比较，变更分为**六类**：
 
-🧭 Which Report Should I Read? | 我应该阅读哪份报告？
+### 1. 🔬 Scientific content upgrades | 科学内容升级
+
+- **Empirical anchoring of the geographic generators.** The twelve generators ($f_1$–$f_6$, $e_1$–$e_6$) are now explicitly coded onto observable geographic indicators (rent, built capital, rank-size hierarchy, infrastructure grid). The five **troughs** of the hierarchy (primacy, hypertrophy, atrophy, Global South imbalance, Chinese trough) are inventoried, and trimorphy (Davis / Moriconi / atrophy) anchors the geographic attractors.
+  **地理生成元的经验锚定**：十二个生成元（$f_1$–$f_6$、$e_1$–$e_6$）现明确编码于可观测的地理指标（租金、建成资本、位序-规模等级、基础设施网络）。等级体系的五个「低谷」（首位性、肥大、萎缩、南方失衡、中国低谷）被逐一梳理，三形态（Davis / Moriconi / 萎缩）为地理吸引子提供锚定。
+- **Macrocephaly empirically confirmed.** The $3/6$ index ($\approx 2.90$, Geopolis 2010, 200-meter rule) is now reported as an empirical result, while strong rent ($f_1 = 1$) is explicitly flagged as a **prediction to be tested** (lack of Chinese land-price data).
+  **首位城市过度集中得到经验证实**：$3/6$ 指数（$\approx 2{,}90$，Geopolis 2010，200 米规则）现作为经验结果报告，而强势租金（$f_1 = 1$）被明确标记为**待检验的预测**（缺乏中国土地数据）。
+- **Heegner arithmetic gateway made explicit.** The Heegner discriminant $D = -163$ is now named in the abstract (FR/EN/ZH), and the arithmetic defect $1/24$ is linked to the urban **trough** as a **correlative avenue**.
+  **Heegner 算术门明确化**：Heegner 判别式 $D = -163$ 现于摘要（法/英/中）中命名，$1/24$ 算术缺陷与城市**低谷**作为**关联线索**相关联。
+- **Cosmic-conformity framing.** The abstract now frames the model as the continuation of the immemorial quest to **bring the world into conformity with the structure of the cosmos** (3 millennia, until the fall of the Chinese empire in 1924), and introduces the formula 人法天 (*rén fǎ tiān*, "Man models himself on Heaven").
+  **宇宙符合性框架**：摘要现将模型定位为**使世界与宇宙结构相符合**这一亘古追求的延续（三千年，直至 1924 年帝国覆灭），并引入 人法天（*rén fǎ tiān*，「人取法于天」）。
+
+### 2. 📐 Algebraic and conceptual refinements | 代数与概念精化
+
+- **Tensor product formally anchored.** The abstract now points to §8.2.4 and §8.5.1 for the formal definition of $\mathrm{Cl}(6,0)_{\text{éco}} \otimes \mathrm{Cl}(0,6)_{\text{géo}}$.
+  **张量积形式化锚定**：摘要现指向 §8.2.4 与 §8.5.1 以给出 $\mathrm{Cl}(6,0)_{\text{éco}} \otimes \mathrm{Cl}(0,6)_{\text{géo}}$ 的形式定义。
+- **Spatial dynamics generator renamed.** The sixth economic binary dimension is now called **Dynamique spatiale** (instead of **Dispersion**), aligning the generator name with its geographic content.
+  **空间动态生成元更名**：第六个经济二值维度现称 **Dynamique spatiale**（原为 **Dispersion**），使生成元名称与其地理内容一致。
+
+### 3. 📖 Major editorial addition: the "Lexique topologique minimal" | 重要编辑增补：「最小拓扑词汇表」
+
+| Entry | Definition |
+|---|---|
+| **Attracteur** | Stable state of the system; 20 per domain; post-2018 China blocked on $S$ (Stasis). |
+| **Pentade** | Block of 5 economic or geographic variables; 24 pentads (12 + 12); each attractor is a triplet of pentads. |
+| **Rétropolarité** | Brutal systemic collapse from skipping transition thresholds ($P_4$ / $N_4$); the mechanism of the nine dynastic declines. |
+| **Seuil $N_4$** | Topological decompression lock (Protectionnism pentad) mandatory to exit a crisis without collapse; the TRR is the operator that crosses it. |
+| **Opérateur de transition $T$** | Structured political action: $T_{\text{structure}}$, $T_{\text{feu}}$, $T_{\text{eau}}$, $T_{\text{mixte}}$; the TRR is a $T_{\text{mixte}}$. |
+| **Invariant $64 \to 20$** | Universal filtration law reducing 64 configurations to 20 stable states; observed in particle physics, genetic code, Mandarin phonology, Tang kinship, and economics. |
+
+Each entry carries a formal cross-reference (`§8.1.2`, `§8.5.2`, `§14.1`, `§13.3`, `§12.1`, `§0.4`; Annexes A.3, A.2/P, 10bis, 17, E).
+
+每个条目均附形式化交叉引用（`§8.1.2`、`§8.5.2`、`§14.1`、`§13.3`、`§12.1`、`§0.4`；附录 A.3、A.2/P、10bis、17、E）。
+
+---
+
+## 🧭 Which Report Should I Read? | 我应该阅读哪份报告？
 
 ### Choose the **Strategic Report** if / 如果您：
 - 🎯 You are a policymaker, government official, or strategic advisor
@@ -171,7 +199,7 @@ This repository hosts two distinct publications. Each has its own Digital Object
     author       = {De Dominicis, Bruno},
     title        = {The Chinese Economic Heavenly Way: Discrete Topology of Complex Systems and the Diplomacy of Regeneration},
     year         = {2026},
-    month        = {November},
+    month        = {December},
     publisher    = {Zenodo},
     doi          = {10.5281/zenodo.22815392},
     url          = {https://github.com/bruno-dd470/TianDao-Topology}
@@ -188,7 +216,7 @@ This repository hosts two distinct publications. Each has its own Digital Object
     author       = {De Dominicis, Bruno},
     title        = {The Economic Heavenly Way: Diagnosing Chinese Stasis and Deploying the Territorial Regeneration Rent (TRR)},
     year         = {2026},
-    month        = {November},
+    month        = {December},
     publisher    = {Zenodo},
     doi          = {10.5281/zenodo.23737301},
     url          = {https://github.com/bruno-dd470/TianDao-Topology}
@@ -205,6 +233,6 @@ You are free to share and adapt this work, provided you give appropriate credit 
 
 ---
 
-*Repository maintained by Bruno DE DOMINICIS. Last updated: November 2026.*  
-*仓库由 Bruno DE DOMINICIS 维护。最后更新：2026年11月。*
+*Repository maintained by Bruno DE DOMINICIS. Last updated: December 2026.*  
+*仓库由 Bruno DE DOMINICIS 维护。最后更新：2026年12月。*
 
