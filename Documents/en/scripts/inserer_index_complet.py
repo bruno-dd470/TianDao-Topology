@@ -3,13 +3,13 @@
 ============================================================
 SCRIPT D'INSERTION D'INDEX — RAPPORT COMPLET
 ============================================================
-Document cible : src/doc_unique_en_21-11.md
-Sortie         : src/doc_unique_en_21-11_indexe.md
+Document cible : src/doc_unique_en_08-12.md
+Sortie         : src/doc_unique_en_08-12_indexe.md
 Makefile       : Makefile-complet (cible `inserer`)
 ============================================================
 Spécificités :
 - Génère automatiquement bib/mots_cles.bib à partir des
-  `keywords` de biblio-unique.bib
+  `keywords` de biblio-unique-en.bib
 - Protection des environnements LaTeX \begin{table}
 - Protection des blocs de code markdown ```
 - NE PROTÈGE PAS les blocs {=latex} (le rapport complet
@@ -27,8 +27,8 @@ DOSSIER_SCRIPT = os.path.dirname(os.path.abspath(__file__))
 DOSSIER_RACINE = os.path.dirname(DOSSIER_SCRIPT)
 
 # Chemins par defaut (si aucun argument n'est fourni)
-DEFAUT_SOURCE = os.path.join(DOSSIER_RACINE, 'src/doc_unique_en_21-11.md')
-DEFAUT_INDEXE = os.path.join(DOSSIER_RACINE, 'src/doc_unique_en_21-11_indexe.md')
+DEFAUT_SOURCE = os.path.join(DOSSIER_RACINE, 'src/doc_unique_en_08-12.md')
+DEFAUT_INDEXE = os.path.join(DOSSIER_RACINE, 'src/doc_unique_en_08-12_indexe.md')
 
 # Priorite aux arguments de la ligne de commande
 if len(sys.argv) >= 3:
@@ -43,15 +43,20 @@ else:
 
 FICHIERS_BIB_INDEX = [
     os.path.join(DOSSIER_RACINE, 'bib/notations.bib'),
-    os.path.join(DOSSIER_RACINE, 'bib/glossaire_v2.bib'),
-    os.path.join(DOSSIER_RACINE, 'bib/mots_cles.bib'),
+    os.path.join(DOSSIER_RACINE, 'bib/glossaire_en.bib'),
+    os.path.join(DOSSIER_RACINE, 'bib/mots_cles_en.bib'),
 ]
 
-FICHIER_BIB_BIBLIO = os.path.join(DOSSIER_RACINE, 'bib/biblio-unique.bib')
-FICHIER_MOTS_CLES_BIB = os.path.join(DOSSIER_RACINE, 'bib/mots_cles.bib')
+FICHIER_BIB_BIBLIO = os.path.join(DOSSIER_RACINE, 'bib/biblio-unique-en.bib')
+FICHIER_MOTS_CLES_BIB = os.path.join(DOSSIER_RACINE, 'bib/mots_cles_en.bib')
 FICHIER_LOG_NON_TROUVES = os.path.join(DOSSIER_RACINE, 'termes_non_trouves_complet.txt')
 
 ENV_TABLEAU = r'(tabular|tabularx|xltabular|longtable|array|sidewaystable|table)'
+
+# Environnements "verbatim" (code) : on ne doit JAMAIS y insérer de \glsadd.
+# Le document utilise du LaTeX brut (ex. \begin{lstlisting} ... \end{lstlisting})
+# pour les blocs de code Python ; sans masquage, "data" y serait indexé à tort.
+ENV_VERBATIM = r'(lstlisting|verbatim|verbatim\*|minted|alltt|Verbatim|BVerbatim|LVerbatim|SaveVerbatim|listing|comment|pycode)'
 
 # Termes a ne pas inserer automatiquement (apparaissent dans les formules)
 
@@ -180,6 +185,92 @@ def masquer_latex(texte):
     )
 
 
+def masquer_code_inline(texte):
+    """Masque le code inline Markdown (`...`) par des espaces (longueur conservée).
+    Sans cela, un \\glsadd inséré à l'intérieur de backticks est converti par
+    pandoc en \\texttt{...} avec backslash échappé, donc s'affiche littéralement."""
+    return re.sub(r'`[^`]*`', lambda m: ' ' * len(m.group(0)), texte)
+
+
+def masquer_citations(texte):
+    """Masque TOUTES les formes de citation par des espaces (longueur conservée),
+    pour ne jamais insérer de \\glsadd à l'intérieur d'une clé de citation :
+      - pandoc  : [@key], [-@key], [@key; @key2], [see @key], [cf. @key], [@key, p. 3]
+      - pandoc nu : @key
+      - biblatex : \\cite{...}, \\autocite{...}, \\parencite{...}, \\textcite{...}, ...
+    """
+    # 1) Tout crochet [...] contenant un @ (couvre [@key], [-@key], [see @key], etc.)
+    texte = re.sub(r'\[[^\]]*@[^\]]*\]', lambda m: ' ' * len(m.group(0)), texte)
+    # 2) Citations nues @key (hors crochets) — lettres/chiffres/_/-
+    texte = re.sub(r'@[\w-]+', lambda m: ' ' * len(m.group(0)), texte)
+    # 3) Commandes de citation LaTeX/biblatex
+    texte = re.sub(
+        r'\\(?:cite|cites|autocite|autocites|parencite|parencites|textcite|textcites|smartcite|footcite|footcites|citeauthor|citeyear|citep|citet|Cite|parencites)\*?(?:\[[^\]]*\])*\{[^}]*\}',
+        lambda m: ' ' * len(m.group(0)),
+        texte
+    )
+    return texte
+
+
+# Expression qui trouve une citation pandoc entre crochets : [...] contenant @
+CIT_RE = re.compile(r'\[([^\[\]]*@[^\[\]]*)\]')
+
+
+def parse_citation(contenu):
+    """Parse le contenu d'une citation pandoc [...] et renvoie la commande biblatex."""
+    c = contenu.strip()
+
+    # Auteur supprimé : [-@key]
+    suppress = c.startswith('-@')
+    if suppress:
+        c = c[1:]  # retire le '-'
+
+    # Préfixe : texte avant le premier '@'
+    at_pos = c.find('@')
+    prefixe = c[:at_pos].strip()
+    reste = c[at_pos + 1:]
+
+    # Locator : texte après la première virgule
+    if ',' in reste:
+        cles_part, locator = reste.split(',', 1)
+        locator = locator.strip()
+    else:
+        cles_part, locator = reste, None
+
+    # Clés (multiples si séparées par ';')
+    cles = [k.strip().lstrip('@') for k in cles_part.split(';') if k.strip()]
+    cles_str = ','.join(cles)
+    etoile = '*' if suppress else ''
+
+    if locator and prefixe:
+        return f'\\autocite{etoile}[{prefixe}][{locator}]{{{cles_str}}}'
+    if locator:
+        return f'\\autocite{etoile}[{locator}]{{{cles_str}}}'
+    if prefixe:
+        return f'\\autocite{etoile}[{prefixe}][]{{{cles_str}}}'
+    return f'\\autocite{etoile}{{{cles_str}}}'
+
+
+def convertir_citations_ligne(ligne):
+    """Convertit les citations pandoc [@key] d'une ligne en \\autocite{}, en
+    préservant le code inline `...` et les maths $...$."""
+    placeholders = []
+
+    def _prot(m):
+        placeholders.append(m.group(0))
+        return f'\x01{len(placeholders) - 1}\x01'
+
+    protegee = re.sub(r'`[^`]*`', _prot, ligne)
+    protegee = re.sub(r'\$[^$]*\$', _prot, protegee)
+
+    convertie = CIT_RE.sub(lambda m: parse_citation(m.group(1)), protegee)
+
+    def _rest(m):
+        idx = int(m.group(1))
+        return placeholders[idx] if 0 <= idx < len(placeholders) else m.group(0)
+    return re.sub(r'\x01(\d+)\x01', _rest, convertie)
+
+
 def corriger_imbrications(lignes):
     pattern = re.compile(r"\\glsadd\{([^{}]*)\\glsadd\{([^{}]*)\}([^{}]*)\}")
     corrections = 0
@@ -230,6 +321,16 @@ def inserer_dans_texte(fichier_entree, fichier_sortie, termes):
         if re.search(r'\\end\{' + ENV_TABLEAU + r'\}', ligne):
             dans_tableau = False
         masque_tableau[i] = dans_tableau
+
+    # Masque verbatim (lstlisting, verbatim, minted, ...)
+    masque_verbatim = [False] * len(lignes)
+    dans_verbatim = False
+    for i, ligne in enumerate(lignes):
+        if re.search(r'\\begin\{' + ENV_VERBATIM + r'\}', ligne):
+            dans_verbatim = True
+        if re.search(r'\\end\{' + ENV_VERBATIM + r'\}', ligne):
+            dans_verbatim = False
+        masque_verbatim[i] = dans_verbatim
 
     # Masque code (```...```)
     masque_code = [False] * len(lignes)
@@ -296,7 +397,7 @@ def inserer_dans_texte(fichier_entree, fichier_sortie, termes):
 
     # Boucle LIGNES en premier
     for i, ligne in enumerate(lignes):
-        if masque_tableau[i] or masque_code[i]:
+        if masque_tableau[i] or masque_code[i] or masque_verbatim[i]:
             continue
 
         est_titre = (
@@ -317,7 +418,11 @@ def inserer_dans_texte(fichier_entree, fichier_sortie, termes):
             continue
         if re.match(r'^\s*\\(small|footnotesize|scriptsize|setlength|renewcommand|arraystretch)', ligne):
             continue
-        if re.match(r'^\s*\\(section|subsection|subsubsection|chapter|part|begin|end|maketitle|tableofcontents|appendix|label|centering)', ligne):
+        if re.match(r'^\s*\\(section|subsection|subsubsection|chapter|part|begin|end|maketitle|tableofcontents|appendix|label|centering|addcontentsline|addtocontents|markboth|markright|pagestyle|thispagestyle|listoffigures|listoftables)', ligne):
+            continue
+        # Ne jamais insérer dans un \addcontentsline ou \addtocontents,
+        # même en milieu de ligne (ex. après un \part*{})
+        if '\\addcontentsline' in ligne or '\\addtocontents' in ligne:
             continue
         if any(ext in ligne for ext in ['.py', '.csv', '.png', '.jpg', '.pdf', '.tex', '.bib']):
             continue
@@ -330,17 +435,14 @@ def inserer_dans_texte(fichier_entree, fichier_sortie, termes):
 
         # Masquer les citations par des espaces (CONSERVER la longueur
         # pour que les offsets de ligne_recherche restent alignés sur nouvelle_ligne_p)
-        ligne_sans_citations = re.sub(r'\[@[^\]]+\]', lambda m: ' ' * len(m.group(0)), ligne_protegee)
-        ligne_sans_citations = re.sub(r'@\w+', lambda m: ' ' * len(m.group(0)), ligne_sans_citations)
-        ligne_sans_citations = re.sub(r'\\cite\{[^}]+\}', lambda m: ' ' * len(m.group(0)), ligne_sans_citations)
+        ligne_sans_citations = masquer_citations(ligne_protegee)
 
-        ligne_recherche = masquer_latex(masquer_math(ligne_sans_citations))
+        ligne_recherche = masquer_latex(masquer_math(masquer_code_inline(ligne_sans_citations)))
         ligne_recherche_lower = ligne_recherche.lower()
         ligne_protegee_lower = ligne_protegee.lower()          # NOUVEAU
 
         nouvelle_ligne_p = ligne_protegee
         modifiee = False
-
  
         # Phase 1a : collecter les insertions pour les termes NORMAUX
         insertions = []
@@ -357,6 +459,11 @@ def inserer_dans_texte(fichier_entree, fichier_sortie, termes):
         # Phase 1b : appliquer les insertions normales (droite → gauche)
         if insertions:
             for pos, ins, mot_origine in sorted(insertions, key=lambda x: x[0], reverse=True):
+                # Ne jamais coller un \glsadd à une citation [@...] ou [-@...] :
+                # pandoc (sans espace) échouerait à reconnaître la citation.
+                suite = nouvelle_ligne_p[pos:pos+2]
+                if suite in ('[@', '[-'):
+                    continue
                 nouvelle_ligne_p = nouvelle_ligne_p[:pos] + ins + nouvelle_ligne_p[pos:]
                 trouve_par_terme[mot_origine] = True
             modifiee = True
@@ -397,6 +504,8 @@ def inserer_dans_texte(fichier_entree, fichier_sortie, termes):
                 categorie = "TABLEAU"
             elif masque_code[i]:
                 categorie = "CODE"
+            elif masque_verbatim[i]:
+                categorie = "VERBATIM"
             elif re.match(r'^\s*\\', ligne):
                 categorie = "COMMANDE LATEX"
             elif re.match(r'^\s*%', ligne):
@@ -434,6 +543,22 @@ def inserer_dans_texte(fichier_entree, fichier_sortie, termes):
 
     print(f"📝 Termes non trouvés : {len(termes_non_trouves)} (voir {FICHIER_LOG_NON_TROUVES})")
 
+    # =====================================================================
+    # Conversion des citations pandoc [@key] -> \autocite{} (biblatex natif).
+    # Nécessaire car pandoc ne convertit PAS les citations situées dans du
+    # LaTeX brut (itemize, tableaux, ...) -> erreur "! Missing $ inserted"
+    # sur les clés contenant des underscores.
+    # =====================================================================
+    nb_citations = 0
+    for i in range(len(lignes)):
+        if masque_verbatim[i] or masque_code[i]:
+            continue
+        nouvelle = convertir_citations_ligne(lignes[i])
+        if nouvelle != lignes[i]:
+            nb_citations += 1
+        lignes[i] = nouvelle
+    print(f"📝 Citations converties : {nb_citations} ligne(s)")
+
     texte_final = yaml_header + "".join(lignes)
     with open(fichier_sortie, 'w', encoding='utf-8') as f:
         f.write(texte_final)
@@ -443,7 +568,7 @@ def inserer_dans_texte(fichier_entree, fichier_sortie, termes):
 def main():
     print("=== 1. Génération de mots_cles.bib ===")
     print("⚠️  Génération automatique DÉSACTIVÉE.")
-    print("   Le fichier bib/mots_cles.bib est maintenant manuel.")
+    print("   Le fichier bib/mots_cles_en.bib est maintenant manuel.")
     print("   Éditez-le directement pour ajouter/retirer des termes.\n")
 
     if not os.path.exists(FICHIER_MOTS_CLES_BIB):
@@ -460,3 +585,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
